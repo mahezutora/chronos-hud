@@ -1,0 +1,9 @@
+/home/khayyam/Projects/chronos-hud/target/release/build/gtk4-layer-shell/c5df392c8925b582/out/gtk4_layer_shell-c5df392c8925b582.d: /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/lib.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/mod.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/enums.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/functions.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/manual.rs
+
+/home/khayyam/Projects/chronos-hud/target/release/build/gtk4-layer-shell/c5df392c8925b582/out/libgtk4_layer_shell-c5df392c8925b582.rmeta: /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/lib.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/mod.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/enums.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/functions.rs /home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/manual.rs
+
+/home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/lib.rs:
+/home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/mod.rs:
+/home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/enums.rs:
+/home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/auto/functions.rs:
+/home/khayyam/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk4-layer-shell-0.9.0/src/manual.rs:

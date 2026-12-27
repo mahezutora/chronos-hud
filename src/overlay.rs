@@ -13,6 +13,7 @@ use std::rc::Rc;
 pub struct OverlayHud {
     window: Window,
     card: GtkBox,
+    top_row: GtkBox,
     meta_label: Label,
     time_label: Label,
     controls_box: GtkBox,
@@ -154,6 +155,7 @@ impl OverlayHud {
         let hud = Self {
             window,
             card,
+            top_row,
             meta_label,
             time_label,
             controls_box,
@@ -168,9 +170,16 @@ impl OverlayHud {
             alarm_ringing: Rc::new(Cell::new(false)),
         };
 
-        hud.controls_box.set_visible(initial_cfg.show_quick_controls);
+        hud.set_quick_visible(initial_cfg.show_quick_controls);
         hud.progress_bar.set_visible(initial_cfg.show_progress_bar);
         hud
+    }
+
+    /// Mode label + quick buttons live in the top row. Hidden by default so the
+    /// overlay shows nothing but the number, like the Steam overlay.
+    fn set_quick_visible(&self, visible: bool) {
+        self.top_row.set_visible(visible);
+        self.controls_box.set_visible(visible);
     }
 
     pub fn present_if_visible(&self, cfg: &AppConfig) {
@@ -189,7 +198,7 @@ impl OverlayHud {
             apply_layer_shell_props(&self.window, cfg);
         }
 
-        self.controls_box.set_visible(cfg.show_quick_controls);
+        self.set_quick_visible(cfg.show_quick_controls);
         self.apply_click_through(cfg.click_through);
         self.stop_alarm_btn.set_visible(!cfg.click_through);
 
@@ -251,7 +260,7 @@ impl OverlayHud {
             self.secondary_btn.set_tooltip_text(Some(sec_tip));
         }
 
-        self.controls_box.set_visible(show_quick_controls);
+        self.set_quick_visible(show_quick_controls);
 
         let show_bar = mode == Mode::Timer && show_progress_bar;
         self.progress_bar.set_visible(show_bar);

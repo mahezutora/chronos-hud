@@ -810,8 +810,8 @@ fn build_overlay_tab(cfg: &AppConfig, cbs: &ControlCallbacks) -> ScrolledWindow 
 
     let font_row = make_scale_row(
         "Ukuran Font",
-        14.0,
-        48.0,
+        16.0,
+        160.0,
         1.0,
         f64::from(cfg.font_size),
         |v| format!("{} px", v.round() as i32),

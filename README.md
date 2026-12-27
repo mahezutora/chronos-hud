@@ -13,7 +13,8 @@ Widget overlay **Timer & Stopwatch** berbasis **Rust + GTK4 + `gtk4-layer-shell`
 - **Wayland Overlay Di Atas Game Fullscreen**:
   - Menggunakan protokol `zwlr_layer_shell_v1` pada **`Layer::Overlay`** dan **`KeyboardMode::None`**.
   - **Click-Through (Gaming Lock)**: klik mouse tembus langsung ke game di belakang overlay.
-  - 6 pilihan posisi *anchor*, margin X/Y, pemilihan monitor, ukuran font (14–48 px), opasitas (25–100%), 5 tema HUD, opsi milidetik, *progress bar*, dan tombol cepat.
+  - 6 pilihan posisi *anchor*, margin X/Y, pemilihan monitor, ukuran font (16–160 px), opasitas (25–100%, memengaruhi angka), 5 tema warna teks, opsi milidetik, *progress bar*, dan tombol cepat (keduanya mati secara default).
+- **Tampilan Steam-style**: overlay hanya menampilkan angka, tanpa background, border, atau tombol. Background muncul hanya saat alarm berbunyi.
 - **Konfigurasi Otomatis**: Tersimpan di `~/.config/chronos-hud/config.json`.
 
 ## Dependensi Sistem (CachyOS / Arch)

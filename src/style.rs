@@ -146,8 +146,6 @@ window.overlay-window,
 }
 
 struct ThemePalette {
-    bg_rgb: (u8, u8, u8),
-    border_rgba: &'static str,
     fg_hex: &'static str,
     meta_rgba: &'static str,
     accent_hex: &'static str,
@@ -159,8 +157,6 @@ struct ThemePalette {
 fn theme_palette(theme: HudTheme) -> ThemePalette {
     match theme {
         HudTheme::DarkGlass => ThemePalette {
-            bg_rgb: (16, 18, 24),
-            border_rgba: "rgba(255, 255, 255, 0.18)",
             fg_hex: "#f5f7fc",
             meta_rgba: "rgba(210, 220, 238, 0.78)",
             accent_hex: "#58a6ff",
@@ -169,8 +165,6 @@ fn theme_palette(theme: HudTheme) -> ThemePalette {
             btn_fg: "#eef2fa",
         },
         HudTheme::MidnightBlue => ThemePalette {
-            bg_rgb: (11, 22, 46),
-            border_rgba: "rgba(96, 165, 250, 0.38)",
             fg_hex: "#eaf2ff",
             meta_rgba: "rgba(166, 206, 255, 0.85)",
             accent_hex: "#60a5fa",
@@ -179,8 +173,6 @@ fn theme_palette(theme: HudTheme) -> ThemePalette {
             btn_fg: "#e0eeff",
         },
         HudTheme::AmberHud => ThemePalette {
-            bg_rgb: (28, 19, 8),
-            border_rgba: "rgba(251, 191, 36, 0.45)",
             fg_hex: "#ffd466",
             meta_rgba: "rgba(253, 214, 120, 0.84)",
             accent_hex: "#f59e0b",
@@ -189,8 +181,6 @@ fn theme_palette(theme: HudTheme) -> ThemePalette {
             btn_fg: "#ffe8a3",
         },
         HudTheme::MatrixGreen => ThemePalette {
-            bg_rgb: (7, 22, 14),
-            border_rgba: "rgba(52, 211, 153, 0.45)",
             fg_hex: "#5ef2a6",
             meta_rgba: "rgba(120, 238, 178, 0.82)",
             accent_hex: "#10b981",
@@ -199,8 +189,6 @@ fn theme_palette(theme: HudTheme) -> ThemePalette {
             btn_fg: "#c8ffe0",
         },
         HudTheme::HighContrast => ThemePalette {
-            bg_rgb: (0, 0, 0),
-            border_rgba: "rgba(255, 255, 255, 0.90)",
             fg_hex: "#ffffff",
             meta_rgba: "rgba(255, 235, 120, 0.98)",
             accent_hex: "#fde047",
@@ -214,32 +202,35 @@ fn theme_palette(theme: HudTheme) -> ThemePalette {
 pub fn build_overlay_css(cfg: &AppConfig) -> String {
     let p = theme_palette(cfg.theme);
     let alpha = cfg.opacity.clamp(0.25, 1.0);
-    let font_size = cfg.font_size.clamp(14, 48);
-    let pad_y = (font_size / 4).clamp(5, 12);
-    let pad_x = (font_size / 2).clamp(9, 18);
-    let meta_size = (font_size / 2).clamp(9, 13);
-    let btn_size = (font_size - 4).clamp(18, 26);
-
-    let (r, g, b) = p.bg_rgb;
+    let font_size = cfg.font_size.clamp(16, 160);
+    let pad_y = (font_size / 6).clamp(2, 12);
+    let pad_x = (font_size / 4).clamp(4, 18);
+    let meta_size = (font_size / 3).clamp(10, 16);
+    let btn_size = (font_size / 3).clamp(18, 28);
 
     format!(
         r#"
+/* Steam-style: no background, no border, text only. */
 .hud-card {{
-    background-color: rgba({r}, {g}, {b}, {alpha:.2});
-    border: 1px solid {border};
-    border-radius: 12px;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
     padding: {pad_y}px {pad_x}px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    box-shadow: none;
 }}
 
+/* Alarm: the only time the HUD gets a solid background. */
 .hud-card.alarm-ringing {{
     background-color: rgba(125, 20, 28, 0.92);
     border: 2px solid #ff707c;
+    border-radius: 12px;
 }}
 
 .hud-card.alarm-flash {{
     background-color: rgba(185, 92, 12, 0.95);
     border: 2px solid #ffe066;
+    border-radius: 12px;
 }}
 
 .hud-meta {{
@@ -248,16 +239,19 @@ pub fn build_overlay_css(cfg: &AppConfig) -> String {
     font-weight: 700;
     letter-spacing: 0.06em;
     color: {meta};
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.80);
+    opacity: {alpha:.2};
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.75);
 }}
 
+/* Number: the opacity setting controls how see-through the digits are. */
 .hud-time {{
     font-family: "JetBrains Mono", "Fira Code", "Noto Sans Mono", monospace;
     font-feature-settings: "tnum";
     font-size: {font_size}px;
-    font-weight: 700;
+    font-weight: 800;
     color: {fg};
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    opacity: {alpha:.2};
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.95), 0 0 5px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.6);
     padding: 0;
     margin: 0;
 }}
@@ -265,6 +259,7 @@ pub fn build_overlay_css(cfg: &AppConfig) -> String {
 .hud-card.alarm-ringing .hud-time,
 .hud-card.alarm-flash .hud-time {{
     color: #ffffff;
+    opacity: 1.0;
 }}
 
 .hud-mini-btn {{
@@ -335,7 +330,6 @@ pub fn build_overlay_css(cfg: &AppConfig) -> String {
     background-color: #ffe066;
 }}
 "#,
-        border = p.border_rgba,
         meta = p.meta_rgba,
         fg = p.fg_hex,
         btn_bg = p.btn_bg,

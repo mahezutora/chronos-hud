@@ -195,11 +195,11 @@ impl Default for AppConfig {
             margin_x: 18,
             margin_y: 18,
             monitor_connector: None,
-            font_size: 22,
-            opacity: 0.82,
+            font_size: 72,
+            opacity: 0.92,
             show_milliseconds: false,
-            show_progress_bar: true,
-            show_quick_controls: true,
+            show_progress_bar: false,
+            show_quick_controls: false,
             click_through: false,
             theme: HudTheme::DarkGlass,
             alarm_sound: AlarmSound::BuiltinChime,
@@ -217,7 +217,7 @@ impl AppConfig {
         self.timer_seconds = self.timer_seconds.min(59);
         self.margin_x = self.margin_x.clamp(0, 400);
         self.margin_y = self.margin_y.clamp(0, 400);
-        self.font_size = self.font_size.clamp(14, 48);
+        self.font_size = self.font_size.clamp(16, 160);
         self.opacity = self.opacity.clamp(0.25, 1.0);
         self.alarm_volume = self.alarm_volume.clamp(0.0, 1.0);
     }
@@ -286,11 +286,11 @@ mod tests {
         assert_eq!(cfg.timer_duration(), Duration::from_secs(300));
         assert_eq!(cfg.overlay_layer, OverlayLayer::Overlay);
         assert_eq!(cfg.anchor, AnchorPosition::TopRight);
-        assert_eq!(cfg.font_size, 22);
-        assert!((cfg.opacity - 0.82).abs() < f64::EPSILON);
+        assert_eq!(cfg.font_size, 72);
+        assert!((cfg.opacity - 0.92).abs() < f64::EPSILON);
         assert!(cfg.overlay_visible);
-        assert!(cfg.show_progress_bar);
-        assert!(cfg.show_quick_controls);
+        assert!(!cfg.show_progress_bar);
+        assert!(!cfg.show_quick_controls);
         assert!(!cfg.click_through);
         assert_eq!(cfg.alarm_sound, AlarmSound::BuiltinChime);
         assert!((cfg.alarm_volume - 0.8).abs() < f64::EPSILON);
@@ -349,7 +349,7 @@ mod tests {
         assert_eq!(cfg.timer_seconds, 59);
         assert_eq!(cfg.margin_x, 0);
         assert_eq!(cfg.margin_y, 400);
-        assert_eq!(cfg.font_size, 14);
+        assert_eq!(cfg.font_size, 16);
         assert!((cfg.opacity - 1.0).abs() < f64::EPSILON);
         assert!((cfg.alarm_volume - 0.0).abs() < f64::EPSILON);
     }
