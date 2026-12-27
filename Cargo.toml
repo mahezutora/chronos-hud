@@ -1,0 +1,17 @@
+[package]
+name = "chronos-hud"
+version = "0.1.0"
+edition = "2024"
+description = "Compact Wayland layer-shell timer & stopwatch overlay HUD for CachyOS"
+license = "MIT"
+
+[dependencies]
+gtk4 = { version = "0.11", features = ["v4_10"] }
+gtk4-layer-shell = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
